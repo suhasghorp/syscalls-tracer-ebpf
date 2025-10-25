@@ -75,3 +75,4 @@ Or:
 python3 ebpf_strace.py -h
 ```
 
+![img.png](img.png)
