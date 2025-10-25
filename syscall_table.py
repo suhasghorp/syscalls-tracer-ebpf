@@ -1,6 +1,7 @@
 """
 Syscall ID to name mapping for x86_64 architecture
-From arch/x86/entry/syscalls/syscall_64.tbl
+Direct link to x86_64 syscall table:
+  https://github.com/torvalds/linux/blob/master/arch/x86/entry/syscalls/syscall_64.tbl
 """
 
 def load_syscall_names():
@@ -99,6 +100,21 @@ def load_syscall_names():
         326: "copy_file_range", 327: "preadv2", 328: "pwritev2",
         329: "pkey_mprotect", 330: "pkey_alloc", 331: "pkey_free",
         332: "statx", 333: "io_pgetevents", 334: "rseq",
+        # Syscalls 335-423 are not defined (reserved/gap in numbering)
+        # Modern syscalls added in Linux 5.x and 6.x kernels
+        424: "pidfd_send_signal", 425: "io_uring_setup", 426: "io_uring_enter",
+        427: "io_uring_register", 428: "open_tree", 429: "move_mount",
+        430: "fsopen", 431: "fsconfig", 432: "fsmount", 433: "fspick",
+        434: "pidfd_open", 435: "clone3", 436: "close_range", 437: "openat2",
+        438: "pidfd_getfd", 439: "faccessat2", 440: "process_madvise",
+        441: "epoll_pwait2", 442: "mount_setattr", 443: "quotactl_fd",
+        444: "landlock_create_ruleset", 445: "landlock_add_rule",
+        446: "landlock_restrict_self", 447: "memfd_secret",
+        448: "process_mrelease", 449: "futex_waitv",
+        450: "set_mempolicy_home_node", 451: "cachestat", 452: "fchmodat2",
+        453: "map_shadow_stack", 454: "futex_wake", 455: "futex_wait",
+        456: "futex_requeue", 457: "statmount", 458: "listmount",
+        459: "lsm_get_self_attr", 460: "lsm_set_self_attr", 461: "lsm_list_modules",
     }
 
     return syscall_table
